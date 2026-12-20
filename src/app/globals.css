@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/archivo/wdth-italic.css";
+@import "@fontsource-variable/public-sans/index.css";
+
+/* Brand tokens — carried over from the original draft and extended */
+@theme {
+  --color-night: #080b13; /* page base */
+  --color-panel: #101725; /* raised surfaces */
+  --color-deep: #0d1421; /* alternate section */
+  --color-line: #28334a; /* hairlines, borders */
+  --color-frost: #f3f7ff; /* primary text on dark */
+  --color-muted: #b9c6d9; /* secondary text on dark */
+  --color-electric: #62baff; /* links, highlights */
+  --color-ice: #a8dcff; /* primary buttons */
+  --color-navy: #0b2453; /* hero glow */
+  --color-beacon: #ffb547; /* light-bar amber, urgent cues */
+  --color-paper: #eef4fb; /* light sections */
+  --color-ink: #0d1424; /* text on light */
+  --color-slate: #4a5b74; /* secondary text on light */
+
+  --font-display: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+
+  --ease-tow: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  body {
+    background: var(--color-night);
+    color: var(--color-frost);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-weight: 850;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-ice);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-beacon);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2.5rem, 78rem);
+    margin-inline: auto;
+  }
+  .display-xl {
+    font-size: clamp(2.6rem, 5.9vw, 5.6rem);
+    font-stretch: 116%;
+    line-height: 0.95;
+  }
+  .display-hero {
+    font-size: clamp(2.5rem, 4.7vw, 4.6rem);
+    font-stretch: 114%;
+    line-height: 0.96;
+  }
+  .display-lg {
+    font-size: clamp(2rem, 3.9vw, 3.4rem);
+  }
+  .display-md {
+    font-size: clamp(1.6rem, 2.8vw, 2.5rem);
+  }
+  .lede {
+    font-size: clamp(1.075rem, 1.4vw, 1.25rem);
+    color: var(--color-muted);
+    max-width: 38rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0 1.4rem;
+    border-radius: 5px;
+    font-weight: 750;
+    font-size: 1rem;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.25s var(--ease-tow),
+      color 0.25s var(--ease-tow),
+      border-color 0.25s var(--ease-tow),
+      transform 0.25s var(--ease-tow);
+    white-space: nowrap;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-ice);
+    color: #081321;
+    border-color: var(--color-ice);
+  }
+  .btn-primary:hover {
+    background: #c9e9ff;
+  }
+  .btn-beacon {
+    background: var(--color-beacon);
+    color: #1d1203;
+    border-color: var(--color-beacon);
+  }
+  .btn-beacon:hover {
+    background: #ffc76e;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-frost);
+    border-color: #617693;
+  }
+  .btn-ghost:hover {
+    border-color: var(--color-ice);
+    color: var(--color-ice);
+  }
+  .btn-ink {
+    background: var(--color-ink);
+    color: var(--color-frost);
+  }
+  .btn-ink:hover {
+    background: #1b2740;
+  }
+
+  .field {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .field label {
+    font-size: 0.9rem;
+    font-weight: 650;
+    color: var(--color-muted);
+  }
+  .field-input {
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: 5px;
+    background: #0a101c;
+    border: 1px solid var(--color-line);
+    color: var(--color-frost);
+    font: inherit;
+    font-size: 1rem;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .field-input::placeholder {
+    color: #6b7c96;
+  }
+  .field-input:focus {
+    outline: none;
+    border-color: var(--color-electric);
+    box-shadow: 0 0 0 3px rgb(98 186 255 / 0.18);
+  }
+  .field-input[aria-invalid="true"] {
+    border-color: #ff8a7a;
+  }
+  select.field-input {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #b9c6d9 50%),
+      linear-gradient(135deg, #b9c6d9 50%, transparent 50%);
+    background-position:
+      calc(100% - 20px) 50%,
+      calc(100% - 15px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 2.5rem;
+  }
+
+  /* Light sections flip the form palette */
+  .on-paper .field label {
+    color: var(--color-slate);
+  }
+  .on-paper .field-input {
+    background: #fff;
+    border-color: #cfd9e8;
+    color: var(--color-ink);
+  }
+  .on-paper .field-input::placeholder {
+    color: #8a99ae;
+  }
+}
+
+/* The tow-truck light bar: the one piece of ambient motion on the site */
+@keyframes lightbar {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+.lightbar {
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-beacon) 0%,
+    var(--color-beacon) 18%,
+    transparent 18%,
+    transparent 26%,
+    var(--color-electric) 26%,
+    var(--color-electric) 44%,
+    transparent 44%,
+    transparent 56%,
+    var(--color-electric) 56%,
+    var(--color-electric) 74%,
+    transparent 74%,
+    transparent 82%,
+    var(--color-beacon) 82%
+  );
+  background-size: 200% 100%;
+  animation: lightbar 2.4s steps(6) infinite;
+  filter: drop-shadow(0 0 8px rgb(255 181 71 / 0.55));
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 48s linear infinite;
+}
+
+@keyframes ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 181 71 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgb(255 181 71 / 0);
+  }
+}
+.ring-pulse {
+  animation: ring 1.8s var(--ease-tow) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbar,
+  .marquee-track,
+  .ring-pulse {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
