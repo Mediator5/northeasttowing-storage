@@ -58,6 +58,9 @@ export default function Footer() {
           <a href={site.phoneHref} className="flex items-start gap-3 font-semibold text-frost hover:text-ice">
             <Phone className="mt-0.5 size-4 shrink-0 text-beacon" aria-hidden /> {site.phone}
           </a>
+          <a href={site.tollFreeHref} className="flex items-start gap-3 hover:text-ice">
+            <Phone className="mt-0.5 size-4 shrink-0 text-beacon" aria-hidden /> {site.tollFree} (toll-free)
+          </a>
           <a href={`mailto:${site.email}`} className="flex items-start gap-3 break-all text-electric hover:text-ice">
             <Mail className="mt-0.5 size-4 shrink-0 text-beacon" aria-hidden /> {site.email}
           </a>

@@ -109,7 +109,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "How do I find out if my vehicle is at your yard?",
-        a: "Call 713-340-8800 with the plate number or VIN, plus the make and model. We'll confirm before you make the trip.",
+        a: "Call 832-408-8400 with the plate number or VIN, plus the make and model. We'll confirm before you make the trip.",
       },
       {
         q: "Can someone else pick up my vehicle?",

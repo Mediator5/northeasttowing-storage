@@ -55,6 +55,13 @@ export default function ContactPage() {
               <br />
               {site.address.city}, {site.address.region} {site.address.postal}
             </p>
+            <p className="mt-4">
+              Main line{" "}
+              <a href={site.phoneHref} className="font-semibold text-electric hover:text-ice">{site.phone}</a>
+              <br />
+              Toll-free{" "}
+              <a href={site.tollFreeHref} className="font-semibold text-electric hover:text-ice">{site.tollFree}</a>
+            </p>
             <p className="mt-4 text-muted">Calling before you visit saves you a trip. We&apos;ll confirm your vehicle is here and what to bring.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={site.mapsDirections} target="_blank" rel="noopener" className="btn btn-primary">

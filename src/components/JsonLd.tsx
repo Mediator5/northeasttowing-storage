@@ -8,7 +8,11 @@ export default function JsonLd() {
     "@id": `${site.url}/#business`,
     name: site.name,
     url: site.url,
-    telephone: "+1-713-340-8800",
+    telephone: "+1-832-408-8400",
+    contactPoint: [
+      { "@type": "ContactPoint", telephone: "+1-832-408-8400", contactType: "customer service", areaServed: "US" },
+      { "@type": "ContactPoint", telephone: "+1-877-317-2871", contactType: "customer service", contactOption: "TollFree", areaServed: "US" },
+    ],
     email: site.email,
     image: `${site.url}/images/northeast-towing-logo.jpg`,
     description: site.description,
