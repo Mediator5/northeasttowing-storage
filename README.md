@@ -22,11 +22,11 @@ job application with resume) send to `MAIL_TO`, which defaults to
 **contact.northeasttowing@gmail.com**. Job applications can go to a different inbox with
 `CAREERS_MAIL_TO`.
 
-Using the Gmail account itself to send:
+Emails are sent from a separate Gmail account, **websitenotifcation001@gmail.com**, and delivered to `MAIL_TO`. Setting it up:
 
-1. Turn on 2-Step Verification for the Google account.
+1. Turn on 2-Step Verification for websitenotifcation001@gmail.com.
 2. Create an App Password at https://myaccount.google.com/apppasswords.
-3. In `.env.local` set `SMTP_USER` to the Gmail address and `SMTP_PASS` to the 16-character app password.
+3. In `.env.local` (already created) paste the 16-character app password into `SMTP_PASS`. Add the same values in Vercel → Settings → Environment Variables, then redeploy.
 
 Any other SMTP provider (Google Workspace, Zoho, GoDaddy email, SendGrid, Mailgun, Resend SMTP)
 works too: change `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM`.
