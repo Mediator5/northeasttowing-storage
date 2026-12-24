@@ -4,13 +4,14 @@ let transporter: Transporter | null = null;
 
 export function getTransporter() {
   if (transporter) return transporter;
-  const host = process.env.SMTP_HOST;
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
+  const host = process.env.SMTP_HOST?.trim();
+  const user = process.env.SMTP_USER?.trim();
+  // Google shows App Passwords in groups of four ("abcd efgh ijkl mnop"); remove the spaces.
+  const pass = process.env.SMTP_PASS?.replace(/\s+/g, "");
   if (!host || !user || !pass) {
     throw new Error("Email is not configured. Set SMTP_HOST, SMTP_USER and SMTP_PASS in .env.local.");
   }
-  const port = Number(process.env.SMTP_PORT || 465);
+  const port = Number(process.env.SMTP_PORT?.trim() || 465);
   transporter = nodemailer.createTransport({
     host,
     port,

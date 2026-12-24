@@ -83,6 +83,34 @@ function limited(ip: string) {
   return recent.length > 6;
 }
 
+/**
+ * Self-check: open /api/send in a browser to see whether email is set up.
+ * Shows only which settings exist and whether Gmail accepted the login. No values, no email sent.
+ */
+export async function GET() {
+  const names = ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "MAIL_TO", "MAIL_FROM"] as const;
+  const settings = Object.fromEntries(names.map((n) => [n, Boolean(process.env[n]?.trim())]));
+  let smtp: string;
+  try {
+    await getTransporter().verify();
+    smtp = "OK: the mail server accepted the login. Forms can send email.";
+  } catch (err) {
+    smtp = `FAILED: ${explain(err)}`;
+  }
+  return NextResponse.json({ settings, smtp, deliversTo: process.env.MAIL_TO || site.email });
+}
+
+function explain(err: unknown) {
+  const e = err as { code?: string; responseCode?: number; message?: string };
+  const msg = e?.message || String(err);
+  if (/not configured/i.test(msg)) return msg;
+  if (e?.code === "EAUTH" || e?.responseCode === 535)
+    return "Gmail rejected the username or password. SMTP_PASS must be a 16-character Google App Password (not your normal Gmail password), created on the same account as SMTP_USER.";
+  if (e?.code === "ETIMEDOUT" || e?.code === "ECONNECTION" || e?.code === "ESOCKET")
+    return `Couldn't reach ${process.env.SMTP_HOST}:${process.env.SMTP_PORT || 465}. Check SMTP_HOST and use port 465 (or 587). (${msg})`;
+  return msg;
+}
+
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
   if (limited(ip)) {
@@ -181,7 +209,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("[send] email failed:", err);
+    console.error("[send] email failed:", explain(err), err);
     return NextResponse.json(
       { ok: false, error: `Your message didn't send. Please call ${site.phone} or email ${site.email}.` },
       { status: 500 },
